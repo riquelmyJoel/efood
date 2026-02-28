@@ -1,49 +1,47 @@
 import DestaquesList from "../../components/DestaquesList";
-import japonesaImg from "../../assets/japonesa.png";
+import { useEffect, useState } from "react";
 
-const promocoes = [
-    {
-        id: 1,
-        title: 'Hioki Sushi',
-        description: 'Peça já o melhor da culinária japonesa no conforto da sua casa! Sushis frescos, sashimis deliciosos e pratos quentes irresistíveis. Entrega rápida, embalagens cuidadosas e qualidade garantida.Experimente o Japão sem sair do lar com nosso delivery!',
-        category: 'Japonesa',
-        image: japonesaImg,
-        infos: ['Japonesa', 'mais vendido'],
-        quality: '4.9'
-    },
-    {
-        id: 2,
-        title: 'Hioki Sushi',
-        description: 'Peça já o melhor da culinária japonesa no conforto da sua casa! Sushis frescos, sashimis deliciosos e pratos quentes irresistíveis. Entrega rápida, embalagens cuidadosas e qualidade garantida.Experimente o Japão sem sair do lar com nosso delivery!',
-        category: 'Japonesa',
-        image: japonesaImg,
-        infos: ['Japonesa', 'mais vendido'],
-        quality: '4.9'
-    },
-    {
-        id: 3,
-        title: 'Hioki Sushi',
-        description: 'Peça já o melhor da culinária japonesa no conforto da sua casa! Sushis frescos, sashimis deliciosos e pratos quentes irresistíveis. Entrega rápida, embalagens cuidadosas e qualidade garantida.Experimente o Japão sem sair do lar com nosso delivery!',
-        category: 'Japonesa',
-        image: japonesaImg,
-        infos: ['Japonesa', 'mais vendido'],
-        quality: '4.9'
-    },
-    {
-        id: 4,
-        title: 'Hioki Sushi',
-        description: 'Peça já o melhor da culinária japonesa no conforto da sua casa! Sushis frescos, sashimis deliciosos e pratos quentes irresistíveis. Entrega rápida, embalagens cuidadosas e qualidade garantida.Experimente o Japão sem sair do lar com nosso delivery!',
-        category: 'Japonesa',
-        image: japonesaImg,
-        infos: ['Japonesa', 'mais vendido'],
-        quality: '4.9'
+export interface GalleryItem {
+    type: 'image' | 'video'
+    url: string
+}
+
+export type Produto = {
+    id: number
+    name: string
+    description: string
+    type: string
+    feedback: number
+    destacado: true
+
+    
+    menu: {
+        id: number
+        picture: string
+            prices: {
+            current: number
+        }
+        name: string
+        description: string
+        portion: string
     }
-]
+}
 
-const Home = () => (
+
+const Home = () => {
+    const [destaque, setDestaque] = useState<Produto[]>([])
+
+    useEffect(() => {
+        fetch('https://api-ebac.vercel.app/api/efood/restaurantes')
+        .then(res => res.json())
+        .then(res => setDestaque(res))
+    }, [])
+
+    return (
     <>
-        <DestaquesList title="Em destaque" produtos={promocoes} />
+        <DestaquesList title="Em destaque" produtos={destaque} />
     </>
 )
+}
 
 export default Home

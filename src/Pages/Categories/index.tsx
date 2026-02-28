@@ -1,77 +1,52 @@
 import DestaquesList from "../../components/DestaquesList";
-import japonesaImg from "../../assets/japonesa.png";
-import italianaImg from "../../assets/italiana.png";
-import tipica from "../../assets/tipica.png"
+import { useEffect, useState } from "react";
+import type { Produto } from "../Home";
 
-const italiana = [
-    {
-        id: 1,
-        title: 'La Dolce Vita Trattoria',
-        description: 'A La Dolce Vita Trattoria leva a autêntica cozinha italiana até você! Desfrute de massas caseiras, pizzas deliciosas e risotos incríveis, tudo no conforto do seu lar. Entrega rápida, pratos bem embalados e sabor inesquecível. Peça já!',
-        category: 'Italiana',
-        image: italianaImg,
-        infos: ['Italiana', 'R$ 20,00'],
-        quality: '4.9'
-    },
-    {
-        id: 2,
-        title: 'La Dolce Vita Trattoria',
-        description: 'A La Dolce Vita Trattoria leva a autêntica cozinha italiana até você! Desfrute de massas caseiras, pizzas deliciosas e risotos incríveis, tudo no conforto do seu lar. Entrega rápida, pratos bem embalados e sabor inesquecível. Peça já!',
-        category: 'Italiana',
-        image: italianaImg,
-        infos: ['Italiana', 'R$ 35,00'],
-        quality: '4.9'
-    }
-]
+const Categories = () => {
+    const [ProdutoItaliano, setProdutoItaliano] = useState<Produto[]>([])
+    const [produtoArabe, setprodutoArabe] = useState<Produto[]>([])
+    const [produtoJapones, setprodutoJapones] = useState<Produto[]>([])
+    const [produtoBrasileiro, setprodutoBrasileiro] = useState<Produto[]>([])
+    const [pizzaria, setPizzaria] = useState<Produto[]>([])
+    const [produtoVegano, setprodutoVegano] = useState<Produto[]>([])
 
-const japonesa = [
-    {
-        id: 3,
-        title: 'Hioki Sushi',
-        description: 'Peça já o melhor da culinária japonesa no conforto da sua casa! Sushis frescos, sashimis deliciosos e pratos quentes irresistíveis. Entrega rápida, embalagens cuidadosas e qualidade garantida.Experimente o Japão sem sair do lar com nosso delivery!',
-        category: 'Japonesa',
-        image: japonesaImg,
-        infos: ['Japonesa', 'R$ 40,00'],
-        quality: '4.9'
-    },
-    {
-        id: 4,
-        title: 'Hioki Sushi',
-        description: 'Peça já o melhor da culinária japonesa no conforto da sua casa! Sushis frescos, sashimis deliciosos e pratos quentes irresistíveis. Entrega rápida, embalagens cuidadosas e qualidade garantida.Experimente o Japão sem sair do lar com nosso delivery!',
-        category: 'Japonesa',
-        image: japonesaImg,
-        infos: ['Japonesa', 'R$ 40,00'],
-        quality: '4.9'
-    }
-]
+    useEffect (() => {
+        fetch('https://api-ebac.vercel.app/api/efood/restaurantes/1')
+        .then((res) => res.json())
+        .then((res) => setProdutoItaliano(res))
 
-const tipicas = [
-    {
-        id: 5,
-        title: 'Acarajé',
-        description: 'O acarajé é um prato típico da Bahia feito com massa de feijão-fradinho descascado, moldada em bolinhos e frita em azeite de dendê. Crocante por fora e macio por dentro, geralmente é aberto e recheado com vatapá, camarão seco, salada e pimenta, sendo um dos maiores símbolos da culinária afro-brasileira.',
-        category: 'Típica',
-        image: tipica,
-        infos: ['Brasileira', 'R$ 45,00'],
-        quality: '4.9'
-    },
-    {
-        id: 6,
-        title: 'Acarajé',
-        description: 'O acarajé é um prato típico da Bahia feito com massa de feijão-fradinho descascado, moldada em bolinhos e frita em azeite de dendê. Crocante por fora e macio por dentro, geralmente é aberto e recheado com vatapá, camarão seco, salada e pimenta, sendo um dos maiores símbolos da culinária afro-brasileira.',
-        category: 'Tipica',
-        image: tipica,
-        infos: ['Baiana', 'R$ 20,00'],
-        quality: '4.9'
-    }
-]
+        fetch('https://api-ebac.vercel.app/api/efood/restaurantes/2')
+        .then((res) => res.json())
+        .then((res) => setprodutoArabe(res))
 
-const Categories = () => (
-    <>
-        <DestaquesList title="Italiana" produtos={italiana} />
-        <DestaquesList title="Japonesa" produtos={japonesa} />
-        <DestaquesList title="Típica" produtos={tipicas} />
-    </>
-)
+        fetch('https://api-ebac.vercel.app/api/efood/restaurantes/3')
+        .then((res) => res.json())
+        .then((res) => setprodutoJapones(res))
 
+        fetch('https://api-ebac.vercel.app/api/efood/restaurantes/4')
+        .then((res) => res.json())
+        .then((res) => setprodutoBrasileiro(res))
+
+        fetch('https://api-ebac.vercel.app/api/efood/restaurantes/5')
+        .then((res) => res.json())
+        .then((res) => setPizzaria(res))
+
+        fetch('https://api-ebac.vercel.app/api/efood/restaurantes/6')
+        .then((res) => res.json())
+        .then((res) => setprodutoVegano(res))
+    }, [])
+
+    return (
+        <>
+            <DestaquesList title="Italiana" produtos={ProdutoItaliano} />
+            <DestaquesList title="Árabe" produtos={produtoArabe} />
+            <DestaquesList title="Japonesa" produtos={produtoJapones} />
+            <DestaquesList title="Brasileira" produtos={produtoBrasileiro} />
+            <DestaquesList title="Pizzaria" produtos={pizzaria} />
+            <DestaquesList title="Vegana" produtos={produtoVegano} />
+        </>
+    )
+
+
+}
 export default Categories

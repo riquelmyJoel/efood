@@ -1,8 +1,9 @@
 import styled from "styled-components";
 import { TagContainer } from "../Tag/styles";
 import { cores } from "../../styles";
+import { Link } from "react-router-dom";
 
-export const DestaqueContainer = styled.div`
+export const DestaqueContainer = styled(Link)`
     padding: 16px;
     border-radius: 8px;
     position: relative;

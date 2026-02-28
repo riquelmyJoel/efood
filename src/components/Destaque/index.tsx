@@ -10,28 +10,40 @@ type Props = {
     description: string
     infos: string[]
     images: string
-    quality: number | string
+    feedback: number
+    id: number
 }
 
-const Destaque = ({title, description, infos, images, quality}: Props) => (
-    <DestaqueContainer>
-        <Image src={images} alt={title} />
-        <Infos>
-            {infos.map((info) => (
-                <Tag key={info}>{info}</Tag>
-            ))}
-            <Tag>{String(quality)}</Tag>
-        </Infos>
-        <TitleCard>{title}</TitleCard>
-        
-        <DescriptionCard>
-            {description}            
-        </DescriptionCard>
-        
-        <Button type={"link"} title={"saiba mais"} to={"/produtos/1"}>
-            Saiba mais
-        </Button>
-    </DestaqueContainer>
-)
+const Destaque = ({title, description, infos, images, feedback, category, id}: Props) => {
+    const getDescricao = (descricao: string) => {
+        if (descricao.length > 95) {
+            return descricao.slice(0, 92) + '...'
+        }
+        return descricao
+    }
+    
+    return (
+        <DestaqueContainer to={`/restaurantes/${id}`}>
+            <Image src={images} alt={title} />
+            <Infos>
+                {infos.map((infos) => (
+                    <Tag key={infos}>{infos}</Tag>
+                ))}
+                <Tag>{String(feedback)}</Tag>
+                <Tag>{category}</Tag>
+
+            </Infos>
+            <TitleCard>{title}</TitleCard>
+            
+            <DescriptionCard>
+                {getDescricao(description)}            
+            </DescriptionCard>
+            
+            <Button type={"link"} title={"saiba mais"} to={"/produtos/1"}>
+                Saiba mais
+            </Button>
+        </DestaqueContainer>
+    )
+}
 
 export default Destaque

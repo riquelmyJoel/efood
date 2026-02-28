@@ -10,6 +10,7 @@ const Rotas = () => (
     <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/categories" element={<Categories />} />
+        <Route path="/restarantes/:id" element={<Categories />} />
     </Routes>
 )
 
