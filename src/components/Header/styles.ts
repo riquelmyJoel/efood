@@ -1,8 +1,10 @@
 import styled from "styled-components";
 import { cores } from "../../styles";
 
+import fundo from "../../assets/fundo.png"
+
 export const Header = styled.header`
-    background-image: url('/src/assets/fundo.png');
+    background-image: url(${fundo});
     background-size: cover;
     background-position: center;
     height: 200px;

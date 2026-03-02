@@ -31,8 +31,8 @@ const Destaque = ({title, description, infos, images, feedback, category, id}: P
                 ))}
                 <Tag>{String(feedback)}</Tag>
                 <Tag>{category}</Tag>
-
             </Infos>
+            
             <TitleCard>{title}</TitleCard>
             
             <DescriptionCard>

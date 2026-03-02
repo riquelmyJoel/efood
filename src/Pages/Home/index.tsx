@@ -24,7 +24,7 @@ export type Produto = {
         name: string
         description: string
         portion: string
-    }
+    }[]
 }
 
 

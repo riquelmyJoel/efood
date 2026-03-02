@@ -17,10 +17,10 @@ export const formataPreco = (preco = 0) => {
 
 const DestaquesList = ({title, produtos}: DestaquesListProps) => {
     const getProdutoTags = (produto:Produto) => {
-        const tags = [];
+        const tags: string [] = [];
 
-        if (produto.menu.prices.current) {
-            tags.push(formataPreco(produto.menu.prices.current))
+        if (produto.menu[0]?.prices.current) {
+            tags.push(formataPreco(produto.menu[0].prices.current))
         }
         return tags
     }
@@ -32,12 +32,12 @@ const DestaquesList = ({title, produtos}: DestaquesListProps) => {
                 <ListDestaque>
                     {produtos?.map((produto) => (
                         <Destaque 
-                            id={0}
+                            id={produto.id}
                             key={produto.id}
                             category={produto.type}
                             description={produto.description}
-                            images={produto.menu.picture}
-                            title={produto.menu.name}
+                            images={produto.menu[0]?.picture}
+                            title={produto.menu[0]?.name}
                             infos={getProdutoTags(produto)}
                             feedback={produto.feedback}                            
                             />

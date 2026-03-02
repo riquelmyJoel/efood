@@ -33,10 +33,12 @@ const Product = () => {
                 <p>
                     <b>Tipo:</b> {produto.type} <br />
                     <b>Feedback:</b> {produto.feedback} <br />
-                    <b>Porção</b> {produto.menu.portion}
+                    <b>Porção</b> {produto.menu[0]?.portion}
                 </p>
             </Section>
-            <Gallery defaultCover={produto.menu.picture} name={produto.name} items={[]} />
+            <Gallery defaultCover={produto.menu[0]?.picture} name={produto.name} items={produto.menu.map((m) => ({
+                type: "image", url: m.picture
+            }))} />
         </>
     )
 }

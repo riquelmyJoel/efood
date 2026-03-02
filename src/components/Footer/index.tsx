@@ -27,9 +27,12 @@ const Footer = () => (
                 </Links>
                 <SectionTitle>Categorias</SectionTitle>
                 <Links>
-                    <li><Link href="/categorias/tipicas">Típicas</Link></li>
+                    <li><Link href="/categorias/brasileira">Brasileira</Link></li>
                     <li><Link href="/categorias/italiana">Italiana</Link></li>
                     <li><Link href="/categorias/japonesa">Japonesa</Link></li>
+                    <li><Link href="/categorias/arabe">Árabe</Link></li>
+                    <li><Link href="/categorias/pizzaria">Pizzaria</Link></li>
+                    <li><Link href="/categorias/vegana">Vegana</Link></li>
                 </Links>
             </FooterSection>
             <FooterSection>
